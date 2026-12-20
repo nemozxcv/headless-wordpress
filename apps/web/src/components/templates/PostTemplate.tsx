@@ -1,10 +1,7 @@
-
 import type { WordPressContent } from "@/lib/wordpress/client";
 import { ContentLayout } from "@/components/wordpress/ContentLayout";
 
-type Props = {
-  content: WordPressContent;
-};
+type Props = { content: WordPressContent };
 
 export function PostTemplate({ content }: Props) {
   const publishedDate = content.date
@@ -16,14 +13,9 @@ export function PostTemplate({ content }: Props) {
     : null;
 
   return (
-    <ContentLayout
-      content={content}
-      eyebrow="Journal / Blog"
-    >
+    <ContentLayout content={content} eyebrow="Journal / Blog">
       {publishedDate && (
-        <p className="mt-10 text-xs text-zinc-500">
-          Published on {publishedDate}
-        </p>
+        <p className="mt-10 text-xs text-zinc-500">Published on {publishedDate}</p>
       )}
     </ContentLayout>
   );
